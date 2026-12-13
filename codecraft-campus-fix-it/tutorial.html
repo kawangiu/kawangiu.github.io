@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>圖文教學：用 Gemini 做原型｜CODECRAFT 校園改造王</title>
+    <meta
+      name="description"
+      content="萬鈞伯裘書院 CODECRAFT 圖文教學：用 Gemini Canvas 由校園問題做到可以分享的網頁或 App 原型，並在 2027年1月6日或之前交到報名表格。"
+    />
+    <meta name="theme-color" content="#2e103a" />
+    <link rel="icon" href="./logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/main-BsBd8N1j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CmwF2thp.css">
+  </head>
+  <body class="has-bar">
+    <a class="skip" href="#main"><span class="lang-zh">跳至主要內容</span><span class="lang-en">Skip to content</span></a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./">
+          <img src="./logo.png" width="427" height="373" alt="萬鈞伯裘書院校徽" />
+          <span>
+            <strong>萬鈞伯裘書院</strong>
+            <small>MAN KWAN PAK KAU COLLEGE</small>
+          </span>
+        </a>
+        <div class="header-tools">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang-option="zh" aria-pressed="true">中文</button>
+            <button type="button" data-lang-option="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <a class="btn header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform">
+          <span class="lang-zh">立即報名</span>
+          <span class="lang-en">Register</span>
+        </a>
+        <nav id="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./#theme"><span class="lang-zh">主題</span><span class="lang-en">Theme</span></a></li>
+            <li><a href="./#who"><span class="lang-zh">參賽</span><span class="lang-en">Who</span></a></li>
+            <li><a href="./#how"><span class="lang-zh">做法</span><span class="lang-en">How</span></a></li>
+            <li><a href="./#judging"><span class="lang-zh">評審</span><span class="lang-en">Judging</span></a></li>
+            <li><a href="./tutorial.html" aria-current="page"><span class="lang-zh">圖文教學</span><span class="lang-en">Tutorial</span></a></li>
+            <li><a href="./#register"><span class="lang-zh">報名提交</span><span class="lang-en">Register</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="wrap page-hero">
+        <p class="kicker"><span class="lang-zh">圖文教學</span><span class="lang-en">Illustrated tutorial</span> · CODECRAFT</p>
+        <h1 class="lang-zh">用 Gemini 做出校園改造原型</h1>
+        <h1 class="lang-en">Build a Campus Fix-It prototype with Gemini</h1>
+        <p class="lede lang-zh">跟著畫面做。全班會得到一條可以交給老師的連結：一個打得開、按得到的網頁或 App。</p>
+        <p class="lede lang-en">Follow the screenshots. Your class ends with a link teachers can open: a clickable web or app prototype.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#step-1"><span class="lang-zh">從步驟 1 開始</span><span class="lang-en">Start at step 1</span></a>
+          <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">打開報名表格</span><span class="lang-en">Open the form</span></a>
+        </div>
+      </div>
+
+      <nav class="stepnav" aria-label="Tutorial steps">
+        <ul>
+          <li><a href="#before"><span class="lang-zh">開始前</span><span class="lang-en">Before</span></a></li>
+          <li><a href="#step-1"><span class="lang-zh">1 問題</span><span class="lang-en">1 Problem</span></a></li>
+          <li><a href="#step-2"><span class="lang-zh">2 Canvas</span><span class="lang-en">2 Canvas</span></a></li>
+          <li><a href="#step-3"><span class="lang-zh">3 提示詞</span><span class="lang-en">3 Prompt</span></a></li>
+          <li><a href="#prompts"><span class="lang-zh">示例提示詞</span><span class="lang-en">Example</span></a></li>
+          <li><a href="#step-4"><span class="lang-zh">4 試用</span><span class="lang-en">4 Try</span></a></li>
+          <li><a href="#step-5"><span class="lang-zh">5 修改</span><span class="lang-en">5 Revise</span></a></li>
+          <li><a href="#step-6"><span class="lang-zh">6 分享</span><span class="lang-en">6 Share</span></a></li>
+          <li><a href="#step-7"><span class="lang-zh">7 提交</span><span class="lang-en">7 Submit</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="wrap guide">
+        <article class="guide-block" id="before">
+          <div>
+            <p class="en-kicker">Before you start</p>
+            <h2 class="lang-zh">開始前要知道</h2>
+            <h2 class="lang-en">What to know first</h2>
+            <p class="lang-zh">用學校 Google 帳戶登入 <a href="https://gemini.google.com/">gemini.google.com</a>。在提示詞列下方選 <strong>Canvas</strong>，直接做出可以點擊的網頁 App。</p>
+            <p class="lang-en">Sign in to <a href="https://gemini.google.com/">gemini.google.com</a> with your school Google account. Under the prompt bar, choose <strong>Canvas</strong> and build a clickable web app.</p>
+            <p class="lang-zh">做完後，官方提交路徑是：Export → Google Sites → Publish → Share with others → Copy published site link，再貼進報名表格。</p>
+            <p class="lang-en">After you finish, the official submission path is: Export → Google Sites → Publish → Share with others → Copy published site link, then paste it into the form.</p>
+            <div class="note-box">
+              <span class="lang-zh">未滿 18 歲請走 Gemini Canvas，不要依賴 AI Studio 的發布流程。比賽也不要求付費發布。</span>
+              <span class="lang-en">If you are under 18, stay on Gemini Canvas. Do not rely on AI Studio publishing. Paid publishing is not required.</span>
+            </div>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">gemini.google.com</span></div>
+              <div class="mock-body">
+                <div class="tools">
+                  <span class="chip is-on"><span class="badge">1</span>Canvas</span>
+                  <span class="chip">Export</span>
+                  <span class="chip is-go">Google Sites</span>
+                </div>
+                <p class="lang-zh">全班用這條路：Canvas 做原型 → Google Sites 發布 → 複製已發布連結。</p>
+                <p class="lang-en">Class path: build in Canvas → publish with Google Sites → copy the published link.</p>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="guide-block" id="step-1">
+          <div>
+            <p class="en-kicker">Step 1</p>
+            <h2 class="lang-zh">全班講定一個真實問題</h2>
+            <h2 class="lang-en">Agree on one real campus problem</h2>
+            <ol>
+              <li class="lang-zh">用一句話寫出「誰」在「甚麼地方」遇到「甚麼不便」。</li>
+              <li class="lang-en">In one sentence: who faces what inconvenience, and where.</li>
+              <li class="lang-zh">選一個全班一節課內可以做出原型的範圍，不要一次做太多功能。</li>
+              <li class="lang-en">Pick a scope the class can prototype in one lesson—do not add too many features.</li>
+              <li class="lang-zh">不要收集電話、住址、姓名或密碼。</li>
+              <li class="lang-en">Do not collect phone numbers, home addresses, full names, or passwords.</li>
+            </ol>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url lang-zh">白板</span><span class="url lang-en">Whiteboard</span></div>
+              <div class="mock-body">
+                <div class="mini-app">
+                  <header class="lang-zh">例子：課室壞了沒地方留紀錄</header>
+                  <header class="lang-en">Example: broken classroom gear with nowhere to log it</header>
+                  <div class="mini-card lang-zh">燈／風扇／投影機壞了 → 留下紀錄 → 標示未處理／已處理</div>
+                  <div class="mini-card lang-en">Light / fan / projector broken → log it → mark open / done</div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="guide-block" id="step-2">
+          <div>
+            <p class="en-kicker">Step 2</p>
+            <h2 class="lang-zh">打開 Gemini，選 Canvas</h2>
+            <h2 class="lang-en">Open Gemini and choose Canvas</h2>
+            <ol>
+              <li class="lang-zh">前往 gemini.google.com 並登入。</li>
+              <li class="lang-en">Go to gemini.google.com and sign in.</li>
+              <li class="lang-zh">在提示詞列下方選 <strong>Canvas</strong>。</li>
+              <li class="lang-en">Under the prompt bar, select <strong>Canvas</strong>.</li>
+              <li class="lang-zh">可選：用「新增檔案」上傳紙上草圖。</li>
+              <li class="lang-en">Optional: use Add files to upload a paper sketch.</li>
+            </ol>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">gemini.google.com</span></div>
+              <div class="mock-body">
+                <div class="tools">
+                  <span class="chip">Add files</span>
+                  <span class="chip is-on"><span class="badge">2</span>Canvas</span>
+                  <span class="chip is-go">Submit</span>
+                </div>
+                <p class="lang-zh">選好 Canvas 才貼提示詞。</p>
+                <p class="lang-en">Select Canvas before you paste the prompt.</p>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="guide-block" id="step-3">
+          <div>
+            <p class="en-kicker">Step 3</p>
+            <h2 class="lang-zh">貼上提示詞，生成原型</h2>
+            <h2 class="lang-en">Paste the prompt and generate</h2>
+            <p class="lang-zh">把下面的示例提示詞改成你們班的真實問題，然後送出。等 Canvas 生成可以預覽、可以點擊的網頁。</p>
+            <p class="lang-en">Adapt the example prompt below to your class’s real problem, then submit. Wait for Canvas to generate a previewable, clickable page.</p>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">Canvas</span></div>
+              <div class="mock-body">
+                <div class="bubble lang-zh">請在 Canvas 做一個給萬鈞伯裘書院同學用的網頁 App……</div>
+                <div class="bubble lang-en">Please build a web app in Canvas for students at 萬鈞伯裘書院…</div>
+                <div class="mini-btn lang-zh">送出</div>
+                <div class="mini-btn lang-en">Submit</div>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="guide-block full" id="prompts">
+          <div>
+            <p class="en-kicker">One example prompt</p>
+            <h2 class="lang-zh">一個示例提示詞</h2>
+            <h2 class="lang-en">One example prompt</h2>
+            <p class="lang-zh">先複製下面這則「課室報修」例子，再改成你們班自己的問題。交作品前必須換成真實校園問題，不要原封交例子。</p>
+            <p class="lang-en">Copy this classroom-repair example, then rewrite it for your class’s real problem. Do not submit the example unchanged.</p>
+          </div>
+          <div class="prompts">
+            <article class="prompt-card">
+              <header>
+                <h3 class="lang-zh">例子：課室報修</h3>
+                <h3 class="lang-en">Example: classroom repair log</h3>
+                <button class="btn" type="button" data-copy="prompt-fix" data-label-zh="複製提示詞" data-label-en="Copy prompt">複製提示詞</button>
+              </header>
+              <pre class="prompt" id="prompt-fix">請在 Canvas 做一個給萬鈞伯裘書院同學用的網頁 App，解決「課室風扇、燈或投影機壞了，不知道如何留下紀錄」的問題。
+
+作品名稱：課室快修
+請用繁體中文（香港用語）。
+
+功能：
+1. 選擇地點，選擇問題（燈、風扇、投影、座椅、其他），寫一句情況。
+2. 可以標示「緊急」或「可以稍後」。不上載照片也可以完成。
+3. 列表分開「未處理」和「已處理」，文字要寫出來，不要只靠顏色。
+4. 聯絡方式只留班別。不要收集電話或密碼。
+5. 空列表時寫「暫時沒有報修」。
+6. 適合手機直向，按鈕要容易用手指按到。
+
+請生成可以點擊的網頁 App。資料存在瀏覽器裡，不要登入。</pre>
+            </article>
+          </div>
+        </article>
+
+        <article class="guide-block" id="step-4">
+          <div>
+            <p class="en-kicker">Step 4</p>
+            <h2 class="lang-zh">自己先試用</h2>
+            <h2 class="lang-en">Try it yourselves</h2>
+            <ol>
+              <li class="lang-zh">在預覽裡走完主要流程：新增、查看、標示完成。</li>
+              <li class="lang-en">Walk the main flow in preview: add, view, mark done.</li>
+              <li class="lang-zh">用手機闊度再看一次，按鈕要按得到。</li>
+              <li class="lang-en">Check a phone-width layout so buttons stay tappable.</li>
+              <li class="lang-zh">空白狀態要有一句說明，不要只留白。</li>
+              <li class="lang-en">Empty states need a short message—not a blank screen.</li>
+            </ol>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">Preview</span></div>
+              <div class="mock-body">
+                <div class="mini-app">
+                  <header class="lang-zh">課室快修</header>
+                  <header class="lang-en">Classroom Fix</header>
+                  <div class="mini-row"><span>201</span><span class="mini-btn lang-zh">未處理</span><span class="mini-btn lang-en">Open</span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="guide-block full" id="step-5">
+          <div>
+            <p class="en-kicker">Step 5</p>
+            <h2 class="lang-zh">用短句改到好用</h2>
+            <h2 class="lang-en">Revise with short follow-ups</h2>
+            <p class="lang-zh">一次只改一件事。可以圈出畫面再描述，或貼下面短句。</p>
+            <p class="lang-en">Change one thing at a time. You can select on the canvas and ask, or paste short follow-ups.</p>
+          </div>
+          <div class="prompts" style="grid-column: 1 / -1">
+            <article class="prompt-card">
+              <header>
+                <h3 class="lang-zh">改稿時可以貼的短句</h3>
+                <h3 class="lang-en">Short revision lines</h3>
+                <button class="btn" type="button" data-copy="prompt-revise" data-label-zh="複製提示詞" data-label-en="Copy prompt">複製提示詞</button>
+              </header>
+              <pre class="prompt" id="prompt-revise">請只改這一件事，其他功能保持不變：
+把「地點」改成下拉選單，選項是課室、走廊、操場、飯堂、圖書館、禮堂。
+
+接著再逐次貼上（一次一句）：
+- 手機畫面時，主要按鈕固定在容易按到的位置，高度不要太矮。
+- 沒有資料時顯示一句說明，不要留白。
+- 狀態不要只靠顏色。請同時寫上「未處理」「已處理」或「未歸還」。
+- 紫色按鈕用白字，文字對比要清楚。
+- 刪去任何電話、住址、密碼欄位。
+- 預覽有錯誤，請修復，並保持繁體中文。</pre>
+            </article>
+          </div>
+        </article>
+
+        <article class="guide-block full" id="step-6">
+          <div style="grid-column: 1 / -1">
+            <p class="en-kicker">Step 6</p>
+            <h2 class="lang-zh">匯出 Google Sites，發布並複製連結</h2>
+            <h2 class="lang-en">Export to Google Sites, publish, and copy the link</h2>
+            <p class="lang-zh">在 Gemini Canvas 生成完畢後，請跟下面這條路徑。這是本站官方分享做法。</p>
+            <p class="lang-en">After Gemini Canvas finishes generating, follow this path. This is the official sharing method on this site.</p>
+
+            <div class="share-steps">
+              <div class="share-step">
+                <div>
+                  <h3><span class="lang-zh">a. 右上角 Export → Google Sites</span><span class="lang-en">a. Top right Export → Google Sites</span></h3>
+                  <ol>
+                    <li class="lang-zh">在 Canvas 右上角按 <strong>Export</strong>。</li>
+                    <li class="lang-en">Click <strong>Export</strong> at the top right of Canvas.</li>
+                    <li class="lang-zh">在選單中選 <strong>Google Sites</strong>（同一選單也有 Download code，這次不要選它）。</li>
+                    <li class="lang-en">Choose <strong>Google Sites</strong> (Download code is also in that menu—skip it for this contest path).</li>
+                  </ol>
+                </div>
+                <figure class="shot">
+                  <img src="./tutorial/01-export-google-sites.png" width="1600" height="900" alt="Gemini Canvas Export menu with Google Sites highlighted" />
+                  <figcaption class="lang-zh">Export 選單：選 Google Sites。</figcaption>
+                  <figcaption class="lang-en">Export menu: choose Google Sites.</figcaption>
+                </figure>
+              </div>
+
+              <div class="share-step">
+                <div>
+                  <h3><span class="lang-zh">b. 出現提示後，按 Open Google site</span><span class="lang-en">b. When the toast appears, click Open Google site</span></h3>
+                  <ol>
+                    <li class="lang-zh">右上角會彈出提示：<strong>New Google site created</strong>。</li>
+                    <li class="lang-en">A toast appears at the top right: <strong>New Google site created</strong>.</li>
+                    <li class="lang-zh">按 <strong>Open Google site</strong> 打開 Google Sites 編輯畫面。</li>
+                    <li class="lang-en">Click <strong>Open Google site</strong> to open the Google Sites editor.</li>
+                  </ol>
+                </div>
+                <figure class="shot">
+                  <img src="./tutorial/02-open-google-site-toast.png" width="1200" height="700" alt="Toast reading New Google site created with Open Google site button" />
+                  <figcaption class="lang-zh">提示：「New Google site created」→ Open Google site。</figcaption>
+                  <figcaption class="lang-en">Toast: “New Google site created” → Open Google site.</figcaption>
+                </figure>
+              </div>
+
+              <div class="share-step is-wide">
+                <div>
+                  <h3><span class="lang-zh">c. 在 Google Sites 按 Publish，改 Web address，再 Publish</span><span class="lang-en">c. In Google Sites click Publish, set the web address, then Publish</span></h3>
+                  <ol>
+                    <li class="lang-zh">在 Google Sites 右上角按藍色／紫色的 <strong>Publish</strong>。</li>
+                    <li class="lang-en">At the top right of Google Sites, click the blue/purple <strong>Publish</strong> button.</li>
+                    <li class="lang-zh">在 <strong>Publish your site</strong> 對話框改 <strong>Web address</strong>，然後再按 <strong>Publish</strong>。</li>
+                    <li class="lang-en">In the <strong>Publish your site</strong> dialog, change the <strong>Web address</strong>, then click <strong>Publish</strong> again.</li>
+                  </ol>
+                  <div class="note-box">
+                    <span class="lang-zh">截圖示例：Web address 填了 <code>arduinonano</code>，預覽網址是 <code>https://sites.google.com/mail.mkpc.edu.hk/arduinonano</code>。本校同學可能會看到 <code>sites.google.com/mail.mkpc.edu.hk/…</code> 這種網址。預設可見範圍顯示為 “Anyone at Man Kwan Pak Kau College”；若要改誰能觀看，可按 <strong>MANAGE</strong>，但主線步驟仍是改地址後按 Publish。</span>
+                    <span class="lang-en">Screenshot example: web address <code>arduinonano</code>, preview URL <code>https://sites.google.com/mail.mkpc.edu.hk/arduinonano</code>. Students at this school may see a <code>sites.google.com/mail.mkpc.edu.hk/…</code> address. Default visibility shows “Anyone at Man Kwan Pak Kau College”; use <strong>MANAGE</strong> only if you need to change who can view. The main path is still: set the address, then Publish.</span>
+                  </div>
+                  <p class="lang-zh">發布後，Publish 選單裡也可以選 <strong>View published site</strong> 再檢查一次。</p>
+                  <p class="lang-en">After publishing, the Publish menu also includes <strong>View published site</strong> so you can check the live page.</p>
+                </div>
+                <div class="shot-stack">
+                  <figure class="shot">
+                    <img src="./tutorial/03-google-sites-editor.png" width="1600" height="900" alt="Google Sites editor with Publish button at top right" />
+                    <figcaption class="lang-zh">Google Sites 編輯畫面，右上角 Publish。</figcaption>
+                    <figcaption class="lang-en">Google Sites editor with Publish at the top right.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <img src="./tutorial/04-publish-web-address.png" width="1200" height="800" alt="Publish your site dialog with web address arduinonano" />
+                    <figcaption class="lang-zh">Publish your site：改 Web address，再按 Publish。</figcaption>
+                    <figcaption class="lang-en">Publish your site: change Web address, then Publish.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <img src="./tutorial/05-publish-menu.png" width="800" height="500" alt="Publish menu including View published site" />
+                    <figcaption class="lang-zh">Publish 選單含 View published site。</figcaption>
+                    <figcaption class="lang-en">Publish menu includes View published site.</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="share-step">
+                <div>
+                  <h3><span class="lang-zh">d. Share with others → Copy published site link</span><span class="lang-en">d. Share with others → Copy published site link</span></h3>
+                  <ol>
+                    <li class="lang-zh">在右上角按 <strong>Share with others</strong>（人物加號圖示）。</li>
+                    <li class="lang-en">At the top right, click <strong>Share with others</strong> (person with plus icon).</li>
+                    <li class="lang-zh">再按 <strong>Copy published site link</strong>，取得已發布網站連結。</li>
+                    <li class="lang-en">Then click <strong>Copy published site link</strong> to get the published site URL.</li>
+                    <li class="lang-zh">開新分頁貼上連結，確認打得開，才貼進報名表格。</li>
+                    <li class="lang-en">Paste the link in a new tab and confirm it opens before you submit the form.</li>
+                  </ol>
+                </div>
+                <div class="shot-stack">
+                  <figure class="shot">
+                    <img src="./tutorial/06-share-with-others.png" width="1200" height="400" alt="Share with others tooltip on Google Sites toolbar" />
+                    <figcaption class="lang-zh">右上角 Share with others。</figcaption>
+                    <figcaption class="lang-en">Share with others at the top right.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <img src="./tutorial/07-copy-published-site-link.png" width="800" height="200" alt="Copy published site link button" />
+                    <figcaption class="lang-zh">Copy published site link：複製已發布連結。</figcaption>
+                    <figcaption class="lang-en">Copy published site link.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="guide-block" id="step-7">
+          <div>
+            <p class="en-kicker">Step 7</p>
+            <h2 class="lang-zh">貼進報名表格</h2>
+            <h2 class="lang-en">Paste into the registration form</h2>
+            <p class="lang-zh">期限是 <strong>2027年1月6日或之前</strong>。形式是 Web App 或 Mobile App 原型。</p>
+            <p class="lang-en">Deadline: <strong>on or before 6 January 2027</strong>. Format: Web App or Mobile App prototype.</p>
+            <ol>
+              <li class="lang-zh">全班再看一次：問題是否真實、主要按鈕是否走得完、已發布連結是否打得開。</li>
+              <li class="lang-en">As a class, recheck: real problem, main flow works, published link opens.</li>
+              <li class="lang-zh">打開報名及提交表格，貼上剛才複製的已發布連結，並按表格指示送出。</li>
+              <li class="lang-en">Open the form, paste the published link you copied, and submit as the form instructs.</li>
+            </ol>
+            <div class="hero-actions">
+              <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">前往報名表格</span><span class="lang-en">Open the form</span></a>
+            </div>
+            <ul class="checklist">
+              <li class="lang-zh">問題來自你們的校園，不是只交教學例子。</li>
+              <li class="lang-en">The problem is from your campus—not only the tutorial example.</li>
+              <li class="lang-zh">有用 AI 生成，也有按試用結果改過。</li>
+              <li class="lang-en">You used AI and then revised after trying the prototype.</li>
+              <li class="lang-zh">沒有電話、住址或密碼欄位。</li>
+              <li class="lang-en">No phone, address, or password fields.</li>
+              <li class="lang-zh">Google Sites 已發布連結在瀏覽器打得開。</li>
+              <li class="lang-en">The published Google Sites link opens in a browser.</li>
+            </ul>
+          </div>
+          <figure>
+            <div class="mock">
+              <div class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">Google Form</span></div>
+              <div class="mock-body" style="justify-items: center; text-align: center">
+                <img src="./qr-form.svg" width="180" height="180" alt="Registration Google Form QR code" />
+                <p class="lang-zh">二維碼和按鈕前往同一份表格。期限：2027年1月6日或之前。</p>
+                <p class="lang-en">QR and button open the same form. Deadline: on or before 6 January 2027.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">開啟表格</span><span class="lang-en">Open the form</span></a>
+              </div>
+            </div>
+            <figcaption class="lang-zh">提交前用清單再核對一次。參與這項比賽，會計入萬鈞伯裘書院大賞。</figcaption>
+            <figcaption class="lang-en">Recheck the list before submitting. Participation counts towards the Man Kwan Pak Kau Award.</figcaption>
+          </figure>
+        </article>
+
+        <article class="guide-block" id="sources">
+          <div>
+            <p class="en-kicker">Sources</p>
+            <h2 class="lang-zh">這些步驟依據的官方說明</h2>
+            <h2 class="lang-en">Official help these steps follow</h2>
+            <p class="lang-zh">核對日期：2026年12月。若你的畫面按鈕名稱和這裡不同，以你登入後的畫面為準。</p>
+            <p class="lang-en">Checked December 2026. If button names differ on your screen, follow what you see after signing in.</p>
+            <ul class="sources">
+              <li><a href="https://support.google.com/gemini/answer/16047321?hl=zh-Hant">運用 Canvas 撰寫文件、打造應用程式等（繁體中文說明）</a></li>
+              <li><a href="https://support.google.com/gemini/answer/16047321?hl=en">Create docs, apps and more with Canvas (English help)</a></li>
+              <li><a href="https://gemini.google/overview/canvas/">Gemini Canvas overview</a></li>
+              <li><a href="https://support.google.com/gemini/answer/14620100?hl=en">Use Gemini Apps with a school Google Account</a></li>
+            </ul>
+          </div>
+          <div class="register-card">
+            <img src="./logo.png" width="427" height="373" alt="萬鈞伯裘書院校徽" />
+            <p class="lang-zh">做完就交。期限 2027年1月6日或之前。</p>
+            <p class="lang-en">When finished, submit on or before 6 January 2027.</p>
+            <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">前往報名表格</span><span class="lang-en">Open the form</span></a>
+            <a href="./"><span class="lang-zh">返回比賽主頁</span><span class="lang-en">Back to home</span></a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <img src="./logo.png" width="427" height="373" alt="" />
+          <p>
+            <strong>萬鈞伯裘書院</strong><br />
+            <span class="lang-zh">CODECRAFT：校園改造王</span>
+            <span class="lang-en">CODECRAFT: Campus Fix-It</span><br />
+            <a href="https://www.mkpc.edu.hk/"><span class="lang-zh">學校網站</span><span class="lang-en">School website</span></a>
+          </p>
+        </div>
+        <p>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">報名及提交表格</span><span class="lang-en">Registration form</span></a><br />
+          <a href="./"><span class="lang-zh">比賽主頁</span><span class="lang-en">Home</span></a>
+        </p>
+      </div>
+    </footer>
+
+    <div class="mobile-bar">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScFuFkQFR6EnPppddcuxvBkixQ3Zl5h_XH9F_jkpTAAb8yaDg/viewform"><span class="lang-zh">報名表格</span><span class="lang-en">Form</span></a>
+      <a class="btn btn-ghost" href="#step-1"><span class="lang-zh">開始教學</span><span class="lang-en">Start</span></a>
+    </div>
+  </body>
+</html>
